@@ -10,7 +10,7 @@ def main():
             f"""
             SELECT
                 cdn_name,
-                groupArray(ip_range) AS ranges,
+                arraySort(groupArray(ip_range)) AS ranges,
                 max(timestamp) as crawl_timestamp
             FROM {CLICKHOUSE_CDN_DATABASE}.{CLICKHOUSE_CDN_TABLE}
             WHERE (cdn_name, timestamp) IN (
@@ -20,13 +20,13 @@ def main():
             )
               AND source != 'ipinfo'
             GROUP BY cdn_name
-            ORDER BY crawl_timestamp
+            ORDER BY cdn_name
             """
         ).result_rows
 
         print(json.dumps({
             cdn: {
-                "ranges": sorted(ranges),
+                "ranges": ranges,
                 "timestamp": timestamp.isoformat(),
             } for cdn, ranges, timestamp in rows
         }, indent=1))
