@@ -38,7 +38,7 @@ jobs:
           CLICKHOUSE_IPINFO_PASSWORD: ${{ secrets.CLICKHOUSE_IPINFO_PASSWORD }}
           CLICKHOUSE_IPINFO_DATABASE: ${{ vars.CLICKHOUSE_IPINFO_DATABASE }}
           CLICKHOUSE_IPINFO_TABLE: ${{ vars.CLICKHOUSE_IPINFO_TABLE }}
-        run: uv run ranges
+        run: uv run scraper
 
       - name: Export latest ranges as JSON
         env:
