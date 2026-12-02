@@ -22,7 +22,6 @@ concurrency:
 
 permissions:
   contents: write
-  id-token: write  # Required for OIDC
 
 jobs:
   prepare-release:
@@ -134,6 +133,9 @@ jobs:
     if: needs.create-release.outputs.should_publish == 'true'
     runs-on: ubuntu-latest
     name: Build package and publish to NPM
+    permissions:
+      id-token: write  # Required for OIDC
+      contents: read
     environment:
       name: npm
       url: https://www.npmjs.com/package/@ds-ukassel/cdns
