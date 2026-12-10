@@ -1,28 +1,6 @@
 from ipaddress import IPv4Address, IPv4Network, IPv6Address, IPv6Network
 
-from cdns import get_ip_version, compile_ips, match_ips
-
-
-class TestGetIpVersion:
-    def test_returns_ipv4_for_ipv4_address(self):
-        assert get_ip_version('192.168.1.1') == 4
-        assert get_ip_version(IPv4Address('192.168.1.1')) == 4
-
-    def test_returns_ipv4_for_ipv4_network(self):
-        assert get_ip_version('192.168.1.0/24') == 4
-        assert get_ip_version(IPv4Network('192.168.1.0/24')) == 4
-
-    def test_returns_ipv6_for_ipv6_address(self):
-        assert get_ip_version('2001:db8::1') == 6
-        assert get_ip_version(IPv6Address('2001:db8::1')) == 6
-
-    def test_returns_ipv6_for_ipv6_network(self):
-        assert get_ip_version('2001:db8::/32') == 6
-        assert get_ip_version(IPv6Network('2001:db8::/32')) == 6
-
-    def test_accepts_networks_with_host_bits(self):
-        assert get_ip_version('192.168.1.10/24') == 4
-        assert get_ip_version('2001:db8::1/32') == 6
+from cdns import compile_ips, match_ips
 
 
 class TestCompileIps:

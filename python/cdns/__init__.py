@@ -13,5 +13,7 @@ __all__ = [
     "match_ips",
     "CDN",
     "IPRange",
+    "IPVersion",
+    "compile_domain_mapping"
 ]
 

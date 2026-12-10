@@ -1,20 +1,8 @@
-import ipaddress
 from ipaddress import IPv4Network, IPv6Network, IPv4Address, IPv6Address
 
 from pytricia import PyTricia
-from typing_extensions import Literal
 
-IPVersion = Literal[4, 6]
-
-
-def get_ip_version(ip: str | IPv4Network | IPv6Network | IPv4Address | IPv6Address) -> IPVersion:
-    """
-    Returns the IP version of the given input
-
-    :param ip: the IP (range) to check the version of
-    :return: the IP version of the given input
-    """
-    return ipaddress.ip_network(ip, strict=False).version
+from cdns.utils import get_ip_version, IPVersion
 
 
 def compile_ips(ranges: dict[str, list[str | IPv4Network | IPv6Network]]) -> dict[IPVersion, PyTricia]:
@@ -40,7 +28,10 @@ def compile_ips(ranges: dict[str, list[str | IPv4Network | IPv6Network]]) -> dic
     return mappings
 
 
-def match_ips(mappings: dict[IPVersion, PyTricia], ips: list[str | IPv4Address | IPv6Address] | str | IPv4Address | IPv6Address) -> dict[str | IPv4Address | IPv6Address, set[str]]:
+def match_ips(
+    mappings: dict[IPVersion, PyTricia],
+    ips: list[str | IPv4Address | IPv6Address] | str | IPv4Address | IPv6Address
+) -> dict[str | IPv4Address | IPv6Address, set[str]]:
     """
     Matches the given IPs against the CDN IP mappings.
 

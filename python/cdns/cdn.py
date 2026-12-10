@@ -14,21 +14,32 @@ class IPRange:
     @staticmethod
     def load_ranges() -> dict[str, list[str]]:
         path = files("cdns").joinpath("dist/ranges.json")
-        with path.open("r") as file:
-            return json.loads(file.read())
+
+        with path.open("r", encoding="utf-8") as file:
+            return {cdn_name: data.get("ranges") for cdn_name, data in json.load(file).items()}
 
 
 @dataclass
 class CDN:
     name: str
-    domains: list[str]
-    headers: list[dict[str, str | None]]
-    ranges: list[IPRange]
-    asns: list[int]
-    certificates: list[str]
+    type: str | None = None
+    website: str | None = None
+    domains: list[str] | None = None
+    headers: list[dict[str, str | None]] | None = None
+    ranges: list[IPRange] | None = None
+    asns: list[int] | None = None
+    certificates: list[str] | None = None
 
     @staticmethod
-    def load_cdns() -> list[CDN]:
+    def load_cdns() -> list["CDN"]:
         path = files("cdns").joinpath("dist/cdns.json")
-        with path.open("r") as file:
-            return [CDN(**obj) for obj in json.loads(file.read())]
+
+        with path.open("r", encoding="utf-8") as file:
+            data = json.load(file)
+
+        return [CDN(
+            **{
+                **obj,
+                "ranges": [IPRange(**ip_range) for ip_range in (obj.get("ranges") or [])] or None
+            }
+        ) for obj in data]

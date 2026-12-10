@@ -101,25 +101,57 @@ The name of the CDN should always be searched as well and doesn't have to be inc
 
 ## Python API
 
-```python
-def compile_domains(domains: list[str]) -> Pattern:
-    ...
-def compile_domain(domain: str) -> Pattern:
-    ...
-```
+The simplest way to check which CDNs a request uses is to call `match_cdns` by constructing a DetectionInput object (or alternatively a dictionary containing the same keys).
+Every key is optional and the return value will be a dictionary mapping CDNs to the methods they have been detected through.
 
-([source](python/cdns/domains.py)):
-Compile domain patterns to a RegExp according to the [Domain Pattern rules](#regex-equivalents).
+### Basic usage
 
 ```python
-def matches(headers: Dict[str, str], matcher: Dict[str, Optional[str]]) -> bool:
-    ...
-def match_headers(headers: Dict[str, str], matchers: List[Dict[str, Optional[str]]]) -> Dict[str, str]:
-    ...
+def main():
+    result = match_cdns(
+        DetectionInput(
+            asn=20940,
+            ips="23.36.163.246",
+            cnames=[
+                "website.com",
+                "website.com.edgekey.net",
+                "x12345.abcde.akamaiedge.net",
+            ],
+            headers={
+                "server": "AkamaiGHost",
+                "cache-control": "max-age=0",
+            },
+            certificate="Akamai Inc.",
+        )
+    )
+
+    print(json.dumps(result))
+    # {"Akamai": ["asn", "ips", "cnames", "headers", "certificates"]}
 ```
 
-([source](python/cdns/headers.py)):
-Match response headers against the patterns according to the [Header Pattern rules](#header-patterns).
+### Reusing loaded data
+
+To avoid reloading CDN definitions and IP ranges on every call, you can load them once and reuse the compiled mappings:
+
+```python
+def main():
+    cdns = CDN.load_cdns()
+    ranges = IPRange.load_ranges()
+
+    ip_mappings = compile_ips(ranges)
+    cname_mapping = compile_domain_mapping(cdns)
+
+    result = match_cdns(
+        DetectionInput(...),
+        cdns=cdns,
+        ip_mappings=ip_mappings,
+        cname_mapping=cname_mapping,
+    )
+
+    print(json.dumps(result))
+```
+
+This approach is particularly useful when calling `match_cdns()` multiple times, as it avoids repeatedly loading and compiling the same data.
 
 ## TS API
 
