@@ -744,6 +744,31 @@
     - "**.adn.*"
     - "*.wac.*"
     - "*.wpc.**"
+    - "**alphacdn**"
+    - "**betacdn**"
+    - "**chicdn**"
+    - "**deltacdn**"
+    - "**.gammacdn.com"
+    - "**iotacdn**"
+    - "**kappacdn**"
+    - "**lambdacdn**"
+    - "**mucdn**"
+    - "**nucdn**"
+    - "**omegacdn**"
+    - "**omicroncdn**"
+    - "**phicdn**"
+    - "**psicdn**"
+    - "**rhocdn**"
+    - "**sigmacdn**"
+    - "**taucdn**"
+    - "**thetacdn**"
+    - "**upsiloncdn**"
+    - "*.xicdn.cc"
+    - "**zetacdn**"
+    - "**transactcdn**"
+    - "**.comcast.net"
+  headers:
+    - Server: ECS
   asns:
     - 797
     - 2386
@@ -2078,37 +2103,6 @@
     - Server: Vercel
     - X-Vercel-Id:
     - X-Vercel-Cache:
-
-- name: Verizon EdgeCast # apparently shut down in 2025. sold to Parler. See: https://www.cdnhandbook.com/providers/verizon-media-vmds/
-  type: commercial
-  domains:
-    - "**edgecastcdn**"
-    - "**alphacdn**"
-    - "**betacdn**"
-    - "**chicdn**"
-    - "**deltacdn**"
-    - "**.gammacdn.com"
-    - "**iotacdn**"
-    - "**kappacdn**"
-    - "**lambdacdn**"
-    - "**mucdn**"
-    - "**nucdn**"
-    - "**omegacdn**"
-    - "**omicroncdn**"
-    - "**phicdn**"
-    - "**psicdn**"
-    - "**rhocdn**"
-    - "**sigmacdn**"
-    - "**systemcdn**"
-    - "**taucdn**"
-    - "**thetacdn**"
-    - "**upsiloncdn**"
-    - "*.xicdn.cc"
-    - "**zetacdn**"
-    - "**transactcdn**"
-    - "**.comcast.net"
-  headers:
-    - Server: ECS
 
 - name: VeryCloud
   domains:
