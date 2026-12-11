@@ -1237,7 +1237,35 @@
       "**edgecastcdn.net",
       "**.adn.*",
       "*.wac.*",
-      "*.wpc.**"
+      "*.wpc.**",
+      "**alphacdn**",
+      "**betacdn**",
+      "**chicdn**",
+      "**deltacdn**",
+      "**.gammacdn.com",
+      "**iotacdn**",
+      "**kappacdn**",
+      "**lambdacdn**",
+      "**mucdn**",
+      "**nucdn**",
+      "**omegacdn**",
+      "**omicroncdn**",
+      "**phicdn**",
+      "**psicdn**",
+      "**rhocdn**",
+      "**sigmacdn**",
+      "**taucdn**",
+      "**thetacdn**",
+      "**upsiloncdn**",
+      "*.xicdn.cc",
+      "**zetacdn**",
+      "**transactcdn**",
+      "**.comcast.net"
+    ],
+    "headers": [
+      {
+        "Server": "ECS"
+      }
     ],
     "asns": [
       797,
@@ -3169,42 +3197,6 @@
       },
       {
         "X-Vercel-Cache": null
-      }
-    ]
-  },
-  {
-    "name": "Verizon EdgeCast",
-    "type": "commercial",
-    "domains": [
-      "**edgecastcdn**",
-      "**alphacdn**",
-      "**betacdn**",
-      "**chicdn**",
-      "**deltacdn**",
-      "**.gammacdn.com",
-      "**iotacdn**",
-      "**kappacdn**",
-      "**lambdacdn**",
-      "**mucdn**",
-      "**nucdn**",
-      "**omegacdn**",
-      "**omicroncdn**",
-      "**phicdn**",
-      "**psicdn**",
-      "**rhocdn**",
-      "**sigmacdn**",
-      "**systemcdn**",
-      "**taucdn**",
-      "**thetacdn**",
-      "**upsiloncdn**",
-      "*.xicdn.cc",
-      "**zetacdn**",
-      "**transactcdn**",
-      "**.comcast.net"
-    ],
-    "headers": [
-      {
-        "Server": "ECS"
       }
     ]
   },
