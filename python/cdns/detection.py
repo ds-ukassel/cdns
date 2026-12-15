@@ -59,7 +59,7 @@ def match_cdns(
 
     if data.cnames:
         cnames = tuple(data.cnames)
-        record("cnames", (name for name, pattern in cname_mapping.items() if any(pattern.match(cname) for cname in cnames))
+        record("cnames", (name for name, pattern in cname_mapping.items() if any(pattern.match(cname) for cname in cnames)))
 
     if data.headers:
         headers = {key.lower(): value for key, value in data.headers.items()}
