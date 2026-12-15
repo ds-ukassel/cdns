@@ -2,6 +2,7 @@ from .cdn import *
 from .domains import *
 from .headers import *
 from .ips import *
+from .detection import *
 
 __all__ = [
     "compile_domain",
@@ -14,6 +15,8 @@ __all__ = [
     "CDN",
     "IPRange",
     "IPVersion",
-    "compile_domain_mapping"
+    "compile_domain_mapping",
+    "DetectionInput",
+    "match_cdns",
 ]
 
