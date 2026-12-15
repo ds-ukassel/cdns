@@ -43,5 +43,5 @@ def match_ips(
     :return: a dictionary mapping IPs to sets of CDNs using this IP.
         If an IP doesn't belong to a CDN, it is not included in the dictionary.
     """
-    ips = [ips] if isinstance(ips, IPLike) else [ips]
+    ips = [ips] if isinstance(ips, IPLike) else ips
     return {ip: mappings[get_ip_version(ip)].get(ip) for ip in ips if ip in mappings[get_ip_version(ip)]}
