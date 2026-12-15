@@ -50,12 +50,14 @@ jobs:
         run: uv run pytest --junitxml=reports/py-test-results.xml
 
       - name: Display results
+        id: py-test-report
         uses: mikepenz/action-junit-report@v6.7.1
         if: always()
         with:
           report_paths: 'reports/py-test-results.xml'
           comment: true
           include_passed: true
+          summary: 'Python Test Results'
 
   javascript:
     name: Run TS Validation
@@ -77,9 +79,11 @@ jobs:
         run: pnpm test run --reporter=junit --outputFile=reports/ts-test-results.xml
 
       - name: Display results
+        id: ts-test-report
         uses: mikepenz/action-junit-report@v6.7.1
         if: always()
         with:
           report_paths: 'reports/ts-test-results.xml'
           comment: true
           include_passed: true
+          summary: 'TS Test Results'
