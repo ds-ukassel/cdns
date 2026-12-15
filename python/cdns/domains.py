@@ -1,14 +1,14 @@
 import re
-from typing import List, Pattern
+from typing import Pattern, Iterable, Mapping
 
 from cdns import CDN
 
 
-def compile_domain_mapping(cdns: list[CDN]) -> dict[Pattern, CDN]:
-    return {compile_domains(cdn.domains): cdn for cdn in cdns if cdn.domains}
+def compile_domain_mapping(cdns: Iterable[CDN]) -> Mapping[str, Pattern]:
+    return {cdn.name: compile_domains(cdn.domains) for cdn in cdns if cdn.domains}
 
 
-def compile_domains(domains: List[str]) -> Pattern:
+def compile_domains(domains: Iterable[str]) -> Pattern:
     return re.compile('|'.join(domain2pattern(d) for d in domains), re.IGNORECASE)
 
 

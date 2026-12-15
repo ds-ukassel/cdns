@@ -1,11 +1,14 @@
 from ipaddress import IPv4Network, IPv6Network, IPv4Address, IPv6Address
+from typing import Mapping, Iterable
 
 from pytricia import PyTricia
 
 from cdns.utils import get_ip_version, IPVersion
 
+IPLike = str | IPv4Address | IPv6Address
+IPNetworkLike = str | IPv4Network | IPv6Network
 
-def compile_ips(ranges: dict[str, list[str | IPv4Network | IPv6Network]]) -> dict[IPVersion, PyTricia]:
+def compile_ips(ranges: Mapping[str, Iterable[IPNetworkLike]]) -> Mapping[IPVersion, PyTricia]:
     """
     Compiles a mapping of CDN names to IP ranges into two separate PyTricia trees for IPv4 and IPv6
 
@@ -29,9 +32,9 @@ def compile_ips(ranges: dict[str, list[str | IPv4Network | IPv6Network]]) -> dic
 
 
 def match_ips(
-    mappings: dict[IPVersion, PyTricia],
-    ips: list[str | IPv4Address | IPv6Address] | str | IPv4Address | IPv6Address
-) -> dict[str | IPv4Address | IPv6Address, set[str]]:
+    mappings: Mapping[IPVersion, PyTricia],
+    ips: Iterable[IPLike] | IPLike
+) -> Mapping[IPLike, set[str]]:
     """
     Matches the given IPs against the CDN IP mappings.
 
@@ -40,5 +43,5 @@ def match_ips(
     :return: a dictionary mapping IPs to sets of CDNs using this IP.
         If an IP doesn't belong to a CDN, it is not included in the dictionary.
     """
-    ips = ips if isinstance(ips, list) else [ips]
+    ips = [ips] if isinstance(ips, IPLike) else [ips]
     return {ip: mappings[get_ip_version(ip)].get(ip) for ip in ips if ip in mappings[get_ip_version(ip)]}

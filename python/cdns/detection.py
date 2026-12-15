@@ -1,49 +1,71 @@
-import itertools
+from collections import defaultdict
+from collections.abc import Collection, Iterable, Mapping
 from dataclasses import dataclass
-from ipaddress import IPv4Address, IPv6Address
+from functools import cache
+from itertools import chain
 from re import Pattern
+from typing import Any
 
 from pytricia import PyTricia
 
-from cdns import CDN, IPVersion, compile_ips, IPRange, match_ips, compile_domain_mapping, match_headers
+from cdns import CDN, IPVersion, compile_domain_mapping, compile_ips, IPRange, match_ips, match_headers, IPLike
+
 
 @dataclass
 class DetectionInput:
     asn: int | None = None
-    ips: str | IPv4Address | IPv6Address | list[str | IPv4Address | IPv6Address] | None = None
-    cnames: list[str] | None = None
-    headers: dict[str, str] | None = None
+    ips: IPLike | Iterable[IPLike] | None = None
+    cnames: Iterable[str] | None = None
+    headers: Mapping[str, str] | None = None
     certificate: str | None = None
 
+
+@cache
+def _default_ip_mappings() -> Mapping[IPVersion, PyTricia]:
+    return compile_ips(IPRange.load_ranges())
+
+
+@cache
+def _default_cname_mapping() -> Mapping[str, Pattern]:
+    return compile_domain_mapping(CDN.load_cdns())
+
+
 def match_cdns(
-    detection_input: DetectionInput | dict[str, int | str | IPv4Address | IPv6Address | list[str | IPv4Address | IPv6Address]],
-    cdns: list[CDN] | None = None,
-    ip_mappings: dict[IPVersion, PyTricia] | None = None,
-    cname_mapping: dict[Pattern, CDN] | None = None
+    detection_input: DetectionInput | Mapping[str, Any],
+    cdns: Collection[CDN] | None = None,
+    ip_mappings: Mapping[IPVersion, PyTricia] | None = None,
+    cname_mapping: Mapping[str, Pattern] | None = None,
 ) -> dict[str, list[str]]:
+    data = detection_input if isinstance(detection_input, DetectionInput) else DetectionInput(**detection_input)
 
-    if isinstance(detection_input, dict):
-        detection_input = DetectionInput(**detection_input)
+    if cname_mapping is None:
+        cname_mapping = (_default_cname_mapping() if cdns is None else compile_domain_mapping(cdns))
+    if cdns is None:
+        cdns = CDN.load_cdns()
+    if ip_mappings is None:
+        ip_mappings = _default_ip_mappings()
 
-    result = {}
+    matches: dict[str, list[str]] = defaultdict(list)
 
-    cdns = cdns or CDN.load_cdns()
+    def record(method: str, names: Iterable[str]) -> None:
+        for name in set(names):
+            matches[name].append(method)
 
-    if detection_input.asn:
-        result["asn"] = list(sorted({cdn.name for cdn in cdns if cdn.asns and detection_input.asn in cdn.asns}))
+    if data.asn is not None:
+        record("asn", (c.name for c in cdns if data.asn in (c.asns or ())))
 
-    if detection_input.ips:
-        ip_mappings = ip_mappings or compile_ips(IPRange.load_ranges())
-        result["ips"] = list(sorted(itertools.chain(*match_ips(ip_mappings, detection_input.ips).values())))
+    if data.ips:
+        record("ips", chain.from_iterable(match_ips(ip_mappings, data.ips).values()))
 
-    if detection_input.cnames:
-        cname_mapping = cname_mapping or compile_domain_mapping(cdns)
-        result["cnames"] = list(sorted({cdn.name for pattern, cdn in cname_mapping.items() if any(pattern.match(cname) for cname in detection_input.cnames)}))
+    if data.cnames:
+        record("cnames", (name for name, pattern in cname_mapping.items() if any(pattern.match(cname) for cname in data.cnames)))
 
-    if detection_input.headers:
-        result["headers"] = list(sorted({cdn.name for cdn in cdns if cdn.headers and match_headers(detection_input.headers, cdn.headers)}))
+    if data.headers:
+        headers = {key.lower(): value for key, value in data.headers.items()}
+        record("headers", (c.name for c in cdns if c.headers and match_headers(headers, c.headers)))
 
-    if detection_input.certificate:
-        result["certificates"] = list(sorted({cdn.name for cdn in cdns if any(keyword.lower() in detection_input.certificate.lower() for keyword in (cdn.certificates or []) + [cdn.name])}))
+    if data.certificate:
+        certificate = data.certificate.lower()
+        record("certificates", (c.name for c in cdns if any(keyword.lower() in certificate for keyword in (c.name, *(c.certificates or ())))))
 
-    return {cdn: [method for method, cdns in result.items() if cdn in cdns] for cdn in set().union(*result.values())}
+    return dict(sorted(matches.items()))
