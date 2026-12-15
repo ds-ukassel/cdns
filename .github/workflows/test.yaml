@@ -19,6 +19,7 @@ permissions:
   contents: read
   # Needed to post the results comment
   issues: write
+  checks: write
   pull-requests: write
 
 jobs:
