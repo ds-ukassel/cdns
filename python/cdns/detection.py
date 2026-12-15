@@ -33,7 +33,7 @@ def _default_cname_mapping() -> Mapping[str, Pattern]:
 def match_cdns(
     detection_input: DetectionInput | Mapping[str, Any],
     cdns: Collection[CDN] | None = None,
-    ip_mappings: Mapping[IPVersion, PyTricia] | None = None,
+    ip_mapping: Mapping[IPVersion, PyTricia] | None = None,
     cname_mapping: Mapping[str, Pattern] | None = None,
 ) -> dict[str, list[str]]:
     data = detection_input if isinstance(detection_input, DetectionInput) else DetectionInput(**detection_input)
@@ -42,8 +42,8 @@ def match_cdns(
         cname_mapping = (_default_cname_mapping() if cdns is None else compile_domain_mapping(cdns))
     if cdns is None:
         cdns = CDN.load_cdns()
-    if ip_mappings is None:
-        ip_mappings = _default_ip_mappings()
+    if ip_mapping is None:
+        ip_mapping = _default_ip_mappings()
 
     matches: dict[str, list[str]] = defaultdict(list)
 
@@ -55,7 +55,7 @@ def match_cdns(
         record("asn", (c.name for c in cdns if data.asn in (c.asns or ())))
 
     if data.ips:
-        record("ips", chain.from_iterable(match_ips(ip_mappings, data.ips).values()))
+        record("ips", chain.from_iterable(match_ips(ip_mapping, data.ips).values()))
 
     if data.cnames:
         cnames = tuple(data.cnames)
