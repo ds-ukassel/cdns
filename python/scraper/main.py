@@ -18,11 +18,11 @@ def main():
     with (
         Session() as cdn_session,
         ClickhouseService(**CDN_DATABASE) as clickhouse_cdn,
-        ClickhouseService(**IPINFO_DATABASE) as clickhouse_ipinfo
+        ClickhouseService(**IPINFO_DATABASE) as clickhouse_ipinfo,
     ):
         LOGGER.info("Scraping ranges...")
         for cdn in cdns:
-            LOGGER.info(f"Scraping ranges for {cdn["name"]}...")
+            LOGGER.info(f"Scraping ranges for {cdn['name']}...")
             api_ranges = range_api.get_ranges(cdn_session, timestamp, cdn)
             ipinfo_ranges = ipinfo.get_ranges(clickhouse_ipinfo, timestamp, cdn)
             clickhouse_cdn.insert_data(api_ranges + ipinfo_ranges)

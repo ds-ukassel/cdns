@@ -24,12 +24,19 @@ def main():
             """
         ).result_rows
 
-        print(json.dumps({
-            cdn: {
-                "ranges": ranges,
-                "timestamp": timestamp.isoformat(),
-            } for cdn, ranges, timestamp in rows
-        }, indent=1))
+        print(
+            json.dumps(
+                {
+                    cdn: {
+                        "ranges": ranges,
+                        "timestamp": timestamp.isoformat(),
+                    }
+                    for cdn, ranges, timestamp in rows
+                },
+                indent=1,
+            )
+        )
+
 
 if __name__ == "__main__":
     main()
