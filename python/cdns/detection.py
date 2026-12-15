@@ -58,7 +58,8 @@ def match_cdns(
         record("ips", chain.from_iterable(match_ips(ip_mappings, data.ips).values()))
 
     if data.cnames:
-        record("cnames", (name for name, pattern in cname_mapping.items() if any(pattern.match(cname) for cname in data.cnames)))
+        cnames = tuple(data.cnames)
+        record("cnames", (name for name, pattern in cname_mapping.items() if any(pattern.match(cname) for cname in cnames))
 
     if data.headers:
         headers = {key.lower(): value for key, value in data.headers.items()}
