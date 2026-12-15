@@ -1,6 +1,6 @@
-from .domains import *
-from .headers import *
-from .cdn import *
+from .domains import compile_domain, compile_domains
+from .headers import matches, match_headers
+from .cdn import IPRange, CDN
 
 __all__ = [
     "compile_domain",
