@@ -1,11 +1,16 @@
-from typing import Mapping, Iterable
+from typing import Mapping, Iterable, Protocol
 
 from pytricia import PyTricia
 
 from cdns.utils import get_ip_version, IPVersion, IPNetworkLike, IPLike
 
 
-def compile_ips(ranges: Mapping[str, Iterable[IPNetworkLike]]) -> Mapping[IPVersion, PyTricia]:
+class IPMapping(Protocol):
+    def __contains__(self, key: str) -> bool: ...
+    def get(self, key: str): ...
+
+
+def compile_ips(ranges: Mapping[str, Iterable[IPNetworkLike]]) -> Mapping[IPVersion, IPMapping]:
     """
     Compiles a mapping of CDN names to IP ranges into two separate PyTricia trees for IPv4 and IPv6
 
