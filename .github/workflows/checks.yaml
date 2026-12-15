@@ -74,7 +74,7 @@ jobs:
         run: pnpm exec eslint .
 
       - name: Run tests
-        run: pnpm exec vitest run --reporter=junit --outputFile=reports/ts-test-results.xml
+        run: pnpm test run --reporter=junit --outputFile=reports/ts-test-results.xml
 
       - name: Display results
         uses: mikepenz/action-junit-report@v6.7.1
