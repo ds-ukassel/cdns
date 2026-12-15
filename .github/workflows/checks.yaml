@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://www.schemastore.org/github-workflow.json
 
-name: Tests
+name: Check and validate
 
 on:
   workflow_dispatch:
@@ -15,7 +15,7 @@ on:
       - 'pnpm-lock.yaml'
       - 'tsconfig.json'
       - 'eslint.config.*'
-      - '.github/workflows/tests.yaml'
+      - '.github/workflows/checks.yaml'
 
 permissions:
   contents: read
@@ -25,7 +25,7 @@ permissions:
 
 jobs:
   python:
-    name: Run Python Tests
+    name: Run Python Validation
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -58,7 +58,7 @@ jobs:
           include_passed: true
 
   javascript:
-    name: Run TS Tests
+    name: Run TS Validation
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
