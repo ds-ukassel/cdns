@@ -13,7 +13,7 @@ on:
       - 'uv.lock'
       - 'package.json'
       - 'pnpm-lock.yaml'
-      - '.github/workflows/tests.yaml'
+      - '.github/workflows/test.yaml'
 
 permissions:
   contents: read
