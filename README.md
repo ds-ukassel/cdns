@@ -101,57 +101,125 @@ The name of the CDN should always be searched as well and doesn't have to be inc
 
 ## Python API
 
-The simplest way to check which CDNs a request uses is to call `match_cdns` by constructing a DetectionInput object (or alternatively a dictionary containing the same keys).
-Every key is optional and the return value will be a dictionary mapping CDNs to the methods they have been detected through.
-
-### Basic usage
-
-```python
-def main():
-    result = match_cdns(
-        DetectionInput(
-            asn=20940,
-            ips="23.36.163.246",
-            cnames=[
-                "website.com",
-                "website.com.edgekey.net",
-                "x12345.abcde.akamaiedge.net",
-            ],
-            headers={
-                "server": "AkamaiGHost",
-                "cache-control": "max-age=0",
-            },
-            certificate="Akamai Inc.",
-        )
-    )
-
-    print(json.dumps(result))
-    # {"Akamai": ["asn", "ips", "cnames", "headers", "certificates"]}
+```bash
+pip install cdns
+# or 
+uv add cdns
 ```
 
-### Reusing loaded data
+### Detection
 
-To avoid reloading CDN definitions and IP ranges on every call, you can load them once and reuse the compiled mappings:
+`match_cdns` takes a `DetectionInput` (or a plain `dict` with the same keys) and returns the CDNs it detected, along with the signals that matched. Every field is optional, so pass whatever you have.
 
 ```python
-def main():
-    cdns = CDN.load_cdns()
-    ranges = IPRange.load_ranges()
+from ipaddress import IPv4Address
 
-    ip_mappings = compile_ips(ranges)
-    cname_mapping = compile_domain_mapping(cdns)
+from cdns import match_cdns, DetectionInput
 
-    result = match_cdns(
-        DetectionInput(...),
-        cdns=cdns,
-        ip_mappings=ip_mappings,
-        cname_mapping=cname_mapping,
+result = match_cdns(
+    DetectionInput(
+        asn=54113,
+        ips=["151.101.1.57", IPv4Address("151.101.65.57"), "2a04:4e42::649"],           # can also be a single address
+        cnames=["shop.example.org", "shop.example.org.global.prod.fastly.net"],
+        headers={"x-served-by": "cache-fra-eddf8230045-FRA", "via": "1.1 varnish"},     # keys should be lowercase
+        certificate="Fastly, Inc.",
     )
+)
 
-    print(json.dumps(result))
+print(result)
+# e.g. {"Fastly": ["asn", "ips", "cnames", "certificates"]}
 ```
 
-This approach is particularly useful when calling `match_cdns()` multiple times, as it avoids repeatedly loading and compiling the same data.
+Each detected CDN maps to the list of methods that matched it (`asn`, `ips`, `cnames`, `headers`, `certificates`). Results are sorted by CDN name.
+
+Instead of constructing a `DetectionInput`, the same call works with a dictionary:
+
+```python
+match_cdns({"ips": "51.74.22.34"})
+match_cdns({"asn": 16509, "cnames": ["d676767abcdef7.cloudfront.net"]})
+```
+
+#### Reusing loaded data
+
+The bundled CDN definitions and IP ranges are loaded once and cached automatically. To use your own data or control when it is loaded, compile the lookups yourself and pass them in:
+
+```python
+from cdns import CDN, IPRange, compile_ips, compile_domain_mapping, match_cdns
+
+cdns = CDN.load_cdns()
+ip_mapping = compile_ips(IPRange.load_ranges())
+cname_mapping = compile_domain_mapping(cdns)
+
+result = match_cdns(
+    {"cnames": ["cdn.jsdelivr.net"]},
+    cdns=cdns,
+    ip_mapping=ip_mapping,
+    cname_mapping=cname_mapping,
+)
+```
+
+### Data models
+
+`CDN` and `IPRange` are immutable dataclasses that mirror the [YAML format](#yaml-format). Both can be created with `from_dict`.
+
+```python
+from cdns import CDN, IPRange
+
+cdns = CDN.load_cdns()           # tuple[CDN, ...] of all known CDNs
+ranges = IPRange.load_ranges()   # {"Fastly": (CIDR, ...), ...}
+
+cdn = CDN.from_dict({
+    "name": "ExampleCDN",
+    "type": "commercial",
+    "domains": ["**.examplecdn.net"],
+    "asns": [67520],
+})
+```
+
+### IP matching
+
+IPs are looked up in using longest prefix matching.
+
+```python
+from ipaddress import IPv6Address
+
+from cdns import compile_ips, match_ips
+
+mappings = compile_ips({"ExampleCDN": ["203.0.113.0/24", "2001:db8::/32"]})
+
+match_ips(mappings, ["203.0.113.7", IPv6Address("2001:db8::1"), "198.51.100.1"])
+# {"203.0.113.7": {"ExampleCDN"}, IPv6Address("2001:db8::1"): {"ExampleCDN"}}
+```
+
+IPs that don't belong to any CDN are left out of the result. An IP can belong to several CDNs, so each one maps to a set of names.
+
+### Domain matching
+
+Domain patterns follow the [wildcard syntax](#domain-wildcard-syntax) and compile to case-insensitive regular expressions.
+
+```python
+from cdns import compile_domain, compile_domains, compile_domain_mapping, CDN
+
+compile_domain("*.cdn.example.com").match("a.cdn.example.com")   # match
+compile_domains(["example.com", "**.example.net"])               # one combined Pattern
+compile_domain_mapping(CDN.load_cdns())                          # {"CDN name": Pattern, ...}
+```
+
+### Header matching
+
+`match_headers` checks response headers against a list of header matchers (see [Header Patterns](#header-patterns)). It returns the headers that matched, or an empty mapping if none did.
+
+```python
+from cdns import match_headers
+
+match_headers(
+    {"server": "AwesomeCDN/2.1", "x-cache": "HIT"},
+    [{"server": "AwesomeCDN*"}, {"x-cache": None}],
+)
+# {"server": "AwesomeCDN/2.1", "x-cache": "HIT"}
+```
+
+`match_cdns` lowercases header names for you. When calling `match_headers` directly, use lowercase keys for the response headers.
 
 ## TS API
 
