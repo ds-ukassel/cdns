@@ -1,12 +1,9 @@
-from ipaddress import IPv4Network, IPv6Network, IPv4Address, IPv6Address
 from typing import Mapping, Iterable
 
 from pytricia import PyTricia
 
-from cdns.utils import get_ip_version, IPVersion
+from cdns.utils import get_ip_version, IPVersion, IPNetworkLike, IPLike
 
-IPLike = str | IPv4Address | IPv6Address
-IPNetworkLike = str | IPv4Network | IPv6Network
 
 def compile_ips(ranges: Mapping[str, Iterable[IPNetworkLike]]) -> Mapping[IPVersion, PyTricia]:
     """

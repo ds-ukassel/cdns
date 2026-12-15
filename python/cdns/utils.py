@@ -4,6 +4,9 @@ from typing import Literal
 
 IPVersion = Literal[4, 6]
 
+IPLike = str | IPv4Address | IPv6Address
+IPNetworkLike = str | IPv4Network | IPv6Network
+
 
 def get_ip_version(ip: str | IPv4Network | IPv6Network | IPv4Address | IPv6Address) -> IPVersion:
     """
