@@ -13,13 +13,14 @@ on:
       - 'uv.lock'
       - 'package.json'
       - 'pnpm-lock.yaml'
-      - '.github/workflows/test.yaml'
+      - 'tsconfig.json'
+      - 'eslint.config.*'
+      - '.github/workflows/tests.yaml'
 
 permissions:
   contents: read
-  # Needed to post the results comment
-  issues: write
   checks: write
+  issues: write
   pull-requests: write
 
 jobs:
@@ -35,6 +36,15 @@ jobs:
 
       - name: Install dependencies
         run: uv sync --group dev --all-extras
+
+      - name: Ruff Lint
+        run: uv run ruff check .
+
+      - name: Ruff Format
+        run: uv run ruff format --check .
+
+      - name: ty Type Check
+        run: uv run ty check
 
       - name: Run tests
         run: uv run pytest --junitxml=reports/py-test-results.xml
@@ -62,6 +72,12 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: TypeScript Check
+        run: pnpm exec tsc --noEmit
+
+      - name: ESLint
+        run: pnpm exec eslint .
 
       - name: Run tests
         run: pnpm exec vitest run --reporter=junit --outputFile=reports/ts-test-results.xml
