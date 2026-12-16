@@ -1,5 +1,27 @@
 from dataclasses import dataclass
-from typing import Literal
+from typing import Literal, NotRequired, TypedDict
+
+
+HistoryEvent = TypedDict(
+    "HistoryEvent",
+    {
+        "date": str,
+        "event": Literal[
+            "acquisition",
+            "merger",
+            "rebrand",
+            "announcement",
+            "company_rename",
+            "asset_sale",
+            "customer_contract_sale",
+            "bankruptcy",
+            "service_closure",
+        ],
+        "subject": str,
+        "from": NotRequired[str],
+        "to": NotRequired[str],
+    },
+)
 
 
 @dataclass
@@ -18,3 +40,4 @@ class CDN:
     ranges: list[IPRange]
     asns: list[int]
     certificates: list[str]
+    history: list[HistoryEvent] | None = None

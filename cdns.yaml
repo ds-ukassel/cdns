@@ -735,9 +735,46 @@
     - "**.dlgslb.cn"
     - "**fastweb.com.cn"
 
-- name: EdgeCast # operated by Parler Cloud Technologies. See: https://www.cdnhandbook.com/providers/edgecast/
+- name: EdgeCast # Current product of Sovren Technologies; see history for ownership and asset scope.
   website: https://www.edgecast.io/
   type: commercial
+  history:
+    - date: "2021"
+      event: rebrand
+      subject: "Verizon Media CDN and edge service"
+      from: "Verizon Digital Media Services"
+      to: Edgecast
+      # details: Apollo's acquisition of Verizon Media completed and the CDN service was rebranded Edgecast.
+      # source: https://www.datacenterdynamics.com/en/news/verizons-cdn-service-renamed-to-edgecast-as-apollo-completes-yahoo-acquisition/
+    - date: "2022"
+      event: acquisition
+      subject: "Edgecast CDN business"
+      from: "Edgecast, Inc. (Yahoo/Apollo)"
+      to: "Limelight Networks, Inc. (later Edgio)"
+      # details: Limelight agreed to acquire Edgecast from Yahoo and Apollo; the combined company rebranded as Edgio.
+      # source: https://www.datacenterdynamics.com/en/news/limelight-acquires-yahoos-edgecast-cdn-service/
+    - date: "2025-02"
+      event: asset_sale
+      subject: "Selected Edgecast CDN assets"
+      from: "Edgio bankruptcy estate"
+      to: "Parler Cloud Technologies"
+      # details: The court-approved sale covered certain equipment, a software copy, and Edgecast trademarks; certain IP blocks were subject to a separate one-year license and purchase option. It did not transfer all Edgio customers or the whole Edgio network.
+      # sources: https://casedocs.omniagentsolutions.com/cmsvol2/pub_47524/841d875f-be69-4634-846c-56a01c5b5f55_699.pdf
+      #          https://www.parler.com/releases/parler-cloud-technologies-acquires-edgios-edgecast-assets
+    - date: "2025-03"
+      event: announcement
+      subject: "Planned CDN service branding"
+      from: "Parler Cloud Technologies"
+      to: "EdgeCast Cloud Services"
+      # details: DCD reported the planned service-brand transition; this is not evidence of a legal company-name change.
+      # source: https://www.datacenterdynamics.com/en/news/parler-to-rename-its-cloud-as-edgecast-cloud-services/
+    - date: "2026-03"
+      event: company_rename
+      subject: "Parent legal entity"
+      from: "Parler Technologies, Inc."
+      to: "Sovren Technologies, Inc."
+      # details: Sovren says this was the same company under a new legal name and lists Edgecast and Triton Cloud as separate products. Its FAQ dates the Edgecast acquisition to March 2025, so the exact close date for the February court-approved sale is not reconciled here.
+      # source: https://www.sovrentech.io/faq
   domains:
     - "**systemcdn.net"
     - "**edgecastcdn.net"
@@ -805,7 +842,35 @@
     - 139057
     - 149981
 
-- name: Edgio # Only for completeness, see limelight below
+- name: Edgio
+  history:
+    - date: "2022"
+      event: merger
+      subject: "Limelight and Edgecast businesses"
+      from: "Limelight Networks, Inc. and Edgecast, Inc."
+      to: "Edgio, Inc."
+      # details: Limelight acquired Edgecast from Yahoo and Apollo and rebranded the combined company as Edgio.
+      # source: https://www.datacenterdynamics.com/en/news/limelight-acquires-yahoos-edgecast-cdn-service/
+    - date: "2024-09"
+      event: bankruptcy
+      subject: "Edgio, Inc."
+      from: "Edgio, Inc."
+      # details: Edgio filed for Chapter 11 bankruptcy in September 2024.
+      # source: https://www.datacenterdynamics.com/en/news/akamai-acquires-customer-contracts-from-bankrupt-cdn-firm-edgio/
+    - date: "2024-12"
+      event: customer_contract_sale
+      subject: "Selected CDN and security customer contracts"
+      from: "Edgio, Inc."
+      to: Akamai
+      # details: Akamai completed the selected-contract and patent-rights acquisition; it did not acquire Edgio personnel, technology, or network assets.
+      # source: https://www.akamai.com/newsroom/press-release/akamai-completes-acquisition-of-select-assets-of-edgio
+    - date: "2025-01"
+      event: service_closure
+      subject: "Edgio CDN services"
+      from: "Edgio, Inc."
+      # details: Edgio's CDN network was expected to wind down in mid-January; Microsoft retired Azure CDN from Edgio on January 15, 2025.
+      # sources: https://www.datacenterdynamics.com/en/news/akamai-acquires-customer-contracts-from-bankrupt-cdn-firm-edgio/
+      #          https://learn.microsoft.com/en-ca/azure/frontdoor/migrate-cdn-to-front-door
 
 - name: Express CDN # dont know if it exists.
   headers:
@@ -1179,13 +1244,30 @@
   domains:
     - "**.cdnle.com"
 
-- name: Level3 # now part of Lumen Technologies, shutdown in 2023. See: https://www.cdnhandbook.com/providers/level3/; Lumen CDN down, see https://www.netify.ai/resources/cdn/lumen-cdn
+- name: Level3 # Legacy CDN indicators; the 2023 Lumen transaction covered selected customer contracts, not the whole network.
+  history:
+    - date: "2023-10-10"
+      event: customer_contract_sale
+      subject: "Selected Lumen CDN service contracts"
+      from: "Lumen Technologies"
+      to: Akamai
+      # details: Lumen planned a 90-day transition-services period followed by a CDN service wind-down; Akamai said the deal excluded Lumen personnel and technology.
+      # sources: https://ir.lumen.com/news/news-details/2023/Lumen-announces-sale-of-select-CDN-customer-contracts-to-Akamai/default.aspx?asPDF=1
+      #          https://www.akamai.com/newsroom/press-release/akamai-acquires-lumen-cdn-customers
   asns:
     - 58682
   domains:
     - "*.footprint.*"
 
-- name: Limelight # now defunct as Edgio. See: https://www.cdnhandbook.com/providers/limelight/; acquired by akamai. See https://www.edg.io/
+- name: Limelight # Limelight and Edgecast combined and rebranded as Edgio in 2022.
+  history:
+    - date: "2022"
+      event: merger
+      subject: "Limelight Networks company"
+      from: "Limelight Networks, Inc."
+      to: "Edgio, Inc."
+      # details: Limelight acquired Edgecast from Yahoo and Apollo; the combined company rebranded as Edgio.
+      # source: https://www.datacenterdynamics.com/en/news/limelight-acquires-yahoos-edgecast-cdn-service/
   domains:
     - "**lldns.net"
     - "**llnw**" # llnwd.net
@@ -1610,8 +1692,28 @@
     - "**.xundayun.*"
     - "**.speedycloud.cc"
 
-- name: StackPath # closure in 2024. See: https://www.cdnhandbook.com/providers/stackpath/
+- name: StackPath
   type: commercial
+  history:
+    - date: "2023-08-24"
+      event: customer_contract_sale
+      subject: "Selected enterprise CDN customer contracts"
+      from: StackPath
+      to: Akamai
+      # details: Akamai acquired about 100 selected contracts, not StackPath personnel or technology; a 90-day transition-services period was planned.
+      # source: https://www.akamai.com/newsroom/press-release/akamai-acquires-stackpath-cdn-customers
+    - date: "2023-11-22"
+      event: service_closure
+      subject: "StackPath and Highwinds CDN services"
+      from: StackPath
+      # details: StackPath told customers the CDN services would cease at midnight Central Time.
+      # source: https://www.datacenterdynamics.com/en/news/stackpath-quits-cdn-business-akamai-buys-enterprise-customer-contracts/
+    - date: "2024-06"
+      event: service_closure
+      subject: "Remaining StackPath products"
+      from: StackPath
+      # details: The company announced closure of all products and liquidation of all assets.
+      # source: https://www.datacenterdynamics.com/en/news/stackpath-to-close-down-liquidate-assets/
   domains:
     - "**stackpath**" # stackpathdns.com
     - "**netdna**"
@@ -2079,7 +2181,7 @@
     - X-Vercel-Id:
     - X-Vercel-Cache:
 
-- name: Verizon EdgeCast # apparently shut down in 2025. sold to Parler. See: https://www.cdnhandbook.com/providers/verizon-media-vmds/
+- name: Verizon EdgeCast # Legacy Verizon Media name; see EdgeCast history for the later asset sale.
   type: commercial
   domains:
     - "**edgecastcdn**"
