@@ -11,7 +11,9 @@ RANGE_SOURCE_STATIC = "static"
 
 
 def get_ranges(
-    session: Session, timestamp: datetime.datetime, cdn: dict[str, Any]
+    session: Session,
+    timestamp: datetime.datetime,
+    cdn: dict[str, Any],
 ) -> list[tuple[str, datetime.datetime, str, int, str]]:
     cdn_name: str = cdn["name"]
     sources: list[dict[str, Any]] = cdn.get("ranges", [])

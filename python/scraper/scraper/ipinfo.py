@@ -7,7 +7,9 @@ from scraper.utils import get_networks, detect_range_type
 
 
 def get_ranges(
-    clickhouse: ClickhouseService, timestamp: datetime.datetime, cdn: dict[str, Any]
+    clickhouse: ClickhouseService,
+    timestamp: datetime.datetime,
+    cdn: dict[str, Any],
 ) -> list[tuple[str, datetime.datetime, str, int, str]]:
     cdn_name: str = cdn["name"]
     asns: list[int] = cdn.get("asns", [])
