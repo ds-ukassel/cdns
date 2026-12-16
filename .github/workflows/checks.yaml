@@ -70,14 +70,15 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/setup@v3
 
-      - name: TypeScript Check
-        run: pnpm exec tsc --noEmit
+      - parallel:
+        - name: TypeScript Check
+          run: pnpm exec tsc --noEmit
 
-      - name: ESLint
-        run: pnpm exec eslint .
+        - name: ESLint
+          run: pnpm exec eslint .
 
-      - name: Run tests
-        run: pnpm test run --reporter=junit --outputFile=reports/ts-test-results.xml
+        - name: Run tests
+          run: pnpm test run --reporter=junit --outputFile=reports/ts-test-results.xml
 
       - name: Display results
         id: ts-test-report
