@@ -37,17 +37,18 @@ jobs:
       - name: Install dependencies
         run: uv sync --group dev --all-extras
 
-      - name: Ruff Lint
-        run: uv run ruff check .
+      - parallel:
+        - name: Ruff Lint
+          run: uv run ruff check .
 
-      - name: Ruff Format
-        run: uv run ruff format --check .
+        - name: Ruff Format
+          run: uv run ruff format --check .
 
-      - name: ty Type Check
-        run: uv run ty check
+        - name: ty Type Check
+          run: uv run ty check
 
-      - name: Run tests
-        run: uv run pytest --junitxml=reports/py-test-results.xml
+        - name: Run tests
+          run: uv run pytest --junitxml=reports/py-test-results.xml
 
       - name: Display results
         id: py-test-report
