@@ -72,10 +72,10 @@ jobs:
 
       - parallel:
         - name: TypeScript Check
-          run: pnpm exec tsc --noEmit
+          run: pnpm build --noEmit
 
         - name: ESLint
-          run: pnpm exec eslint .
+          run: pnpm lint
 
         - name: Run tests
           run: pnpm test run --reporter=junit --outputFile=reports/ts-test-results.xml
