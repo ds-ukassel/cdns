@@ -21,7 +21,7 @@ class IPRange:
             range_type=data["range_type"],
             ranges=tuple(data["ranges"]) if "ranges" in data else None,
             last_updated=data.get("last_updated"),
-            url=data.get("url")
+            url=data.get("url"),
         )
 
     @staticmethod
@@ -29,7 +29,10 @@ class IPRange:
         path = files("cdns").joinpath("dist/ranges.json")
 
         with path.open("r", encoding="utf-8") as file:
-            return {cdn_name: tuple(sorted(data.get("ranges") or ())) for cdn_name, data in json.load(file).items()}
+            return {
+                cdn_name: tuple(sorted(data.get("ranges") or ()))
+                for cdn_name, data in json.load(file).items()
+            }
 
 
 @dataclass(frozen=True)
@@ -50,10 +53,16 @@ class CDN:
             type=data.get("type"),
             website=data.get("website"),
             domains=tuple(data["domains"]) if "domains" in data else None,
-            headers=tuple(ImmutableDict(d) for d in data["headers"]) if "headers" in data else None,
-            ranges=tuple(IPRange.from_dict(ip_range) for ip_range in data["ranges"]) if "ranges" in data else None,
+            headers=tuple(ImmutableDict(d) for d in data["headers"])
+            if "headers" in data
+            else None,
+            ranges=tuple(IPRange.from_dict(ip_range) for ip_range in data["ranges"])
+            if "ranges" in data
+            else None,
             asns=tuple(data["asns"]) if "asns" in data else None,
-            certificates=tuple(data["certificates"]) if "certificates" in data else None
+            certificates=tuple(data["certificates"])
+            if "certificates" in data
+            else None,
         )
 
     @staticmethod

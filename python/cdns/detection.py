@@ -8,7 +8,16 @@ from typing import Any
 
 from pytricia import PyTricia
 
-from cdns import CDN, IPVersion, compile_domain_mapping, compile_ips, IPRange, match_ips, match_headers, IPLike
+from cdns import (
+    CDN,
+    IPVersion,
+    compile_domain_mapping,
+    compile_ips,
+    IPRange,
+    match_ips,
+    match_headers,
+    IPLike,
+)
 
 
 @dataclass
@@ -36,10 +45,16 @@ def match_cdns(
     ip_mapping: Mapping[IPVersion, PyTricia] | None = None,
     cname_mapping: Mapping[str, Pattern] | None = None,
 ) -> dict[str, list[str]]:
-    data = detection_input if isinstance(detection_input, DetectionInput) else DetectionInput(**detection_input)
+    data = (
+        detection_input
+        if isinstance(detection_input, DetectionInput)
+        else DetectionInput(**detection_input)
+    )
 
     if cname_mapping is None:
-        cname_mapping = (_default_cname_mapping() if cdns is None else compile_domain_mapping(cdns))
+        cname_mapping = (
+            _default_cname_mapping() if cdns is None else compile_domain_mapping(cdns)
+        )
     if cdns is None:
         cdns = CDN.load_cdns()
     if ip_mapping is None:
@@ -59,14 +74,34 @@ def match_cdns(
 
     if data.cnames:
         cnames = tuple(data.cnames)
-        record("cnames", (name for name, pattern in cname_mapping.items() if any(pattern.match(cname) for cname in cnames)))
+        record(
+            "cnames",
+            (
+                name
+                for name, pattern in cname_mapping.items()
+                if any(pattern.match(cname) for cname in cnames)
+            ),
+        )
 
     if data.headers:
         headers = {key.lower(): value for key, value in data.headers.items()}
-        record("headers", (c.name for c in cdns if c.headers and match_headers(headers, c.headers)))
+        record(
+            "headers",
+            (c.name for c in cdns if c.headers and match_headers(headers, c.headers)),
+        )
 
     if data.certificate:
         certificate = data.certificate.lower()
-        record("certificates", (c.name for c in cdns if any(keyword.lower() in certificate for keyword in (c.name, *(c.certificates or ())))))
+        record(
+            "certificates",
+            (
+                c.name
+                for c in cdns
+                if any(
+                    keyword.lower() in certificate
+                    for keyword in (c.name, *(c.certificates or ()))
+                )
+            ),
+        )
 
     return dict(sorted(matches.items()))

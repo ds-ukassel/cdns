@@ -22,4 +22,3 @@ __all__ = [
     "DetectionInput",
     "match_cdns",
 ]
-
