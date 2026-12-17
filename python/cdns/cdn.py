@@ -1,20 +1,67 @@
+import json
 from dataclasses import dataclass
-from typing import Literal
+from functools import cache
+from importlib.resources import files
+from types import MappingProxyType
+from typing import Literal, Mapping, Any
+
+ImmutableDict = MappingProxyType
 
 
-@dataclass
+@dataclass(frozen=True)
 class IPRange:
     range_type: Literal["ipv4", "ipv6", "combined"]
-    ranges: list[str] | None = None
+    ranges: tuple[str, ...] | None = None
     last_updated: str | None = None  # ISO8601 date
     url: str | None = None
 
+    @staticmethod
+    def from_dict(data: Mapping[str, Any]):
+        return IPRange(
+            range_type=data["range_type"],
+            ranges=tuple(data["ranges"]) if "ranges" in data else None,
+            last_updated=data.get("last_updated"),
+            url=data.get("url")
+        )
 
-@dataclass
+    @staticmethod
+    def load_ranges() -> Mapping[str, tuple[str, ...]]:
+        path = files("cdns").joinpath("dist/ranges.json")
+
+        with path.open("r", encoding="utf-8") as file:
+            return {cdn_name: tuple(sorted(data.get("ranges") or ())) for cdn_name, data in json.load(file).items()}
+
+
+@dataclass(frozen=True)
 class CDN:
     name: str
-    domains: list[str]
-    headers: list[dict[str, str | None]]
-    ranges: list[IPRange]
-    asns: list[int]
-    certificates: list[str]
+    type: str | None = None
+    website: str | None = None
+    domains: tuple[str, ...] | None = None
+    headers: tuple[ImmutableDict[str, str | None], ...] | None = None
+    ranges: tuple[IPRange, ...] | None = None
+    asns: tuple[int, ...] | None = None
+    certificates: tuple[str, ...] | None = None
+
+    @staticmethod
+    def from_dict(data: Mapping[str, Any]):
+        return CDN(
+            name=data["name"],
+            type=data.get("type"),
+            website=data.get("website"),
+            domains=tuple(data["domains"]) if "domains" in data else None,
+            headers=tuple(ImmutableDict(d) for d in data["headers"]) if "headers" in data else None,
+            ranges=tuple(IPRange.from_dict(ip_range) for ip_range in data["ranges"]) if "ranges" in data else None,
+            asns=tuple(data["asns"]) if "asns" in data else None,
+            certificates=tuple(data["certificates"]) if "certificates" in data else None
+        )
+
+    @staticmethod
+    @cache
+    def load_cdns() -> tuple["CDN", ...]:
+        path = files("cdns").joinpath("dist/cdns.json")
+
+        with path.open("r", encoding="utf-8") as file:
+            data = json.load(file)
+
+        return tuple(CDN.from_dict(d) for d in data)
