@@ -8,16 +8,11 @@ from typing import Any
 
 from pytricia import PyTricia
 
-from cdns import (
-    CDN,
-    IPVersion,
-    compile_domain_mapping,
-    compile_ips,
-    IPRange,
-    match_ips,
-    match_headers,
-    IPLike,
-)
+from .headers import match_headers
+from .cdn import IPRange, CDN
+from .ips import compile_ips, match_ips
+from .domains import compile_domain_mapping
+from .utils import IPVersion, IPLike
 
 
 @dataclass

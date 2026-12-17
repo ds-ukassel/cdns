@@ -1,7 +1,7 @@
 import re
 from typing import Pattern, Iterable, Mapping
 
-from cdns import CDN
+from .cdn import CDN
 
 
 def compile_domain_mapping(cdns: Iterable[CDN]) -> Mapping[str, Pattern]:

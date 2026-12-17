@@ -2,7 +2,7 @@ from typing import Mapping, Iterable, Protocol
 
 from pytricia import PyTricia
 
-from cdns.utils import get_ip_version, IPVersion, IPNetworkLike, IPLike
+from .utils import get_ip_version, IPVersion, IPNetworkLike, IPLike
 
 
 class IPMapping(Protocol):
