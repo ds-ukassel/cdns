@@ -28,7 +28,7 @@ def get_ranges(
             LOGGER.info(
                 f"Processing URL source for CDN '{cdn_name}' (type: {source.get('range_type')})..."
             )
-            parser: Parser = PARSERS.get(cdn.get("name"))
+            parser: type[Parser] | None = PARSERS.get(cdn.get("name"))
             if not parser:
                 LOGGER.error(
                     f"No parser found for CDN '{cdn_name}'. Skipping URL source..."

@@ -5,7 +5,7 @@ from scraper.config import CDN_DATABASE, CLICKHOUSE_CDN_DATABASE, CLICKHOUSE_CDN
 
 
 def main():
-    with ClickhouseService(**CDN_DATABASE) as clickhouse:
+    with ClickhouseService(**CDN_DATABASE) as clickhouse:  # ty: ignore[invalid-argument-type]
         rows = clickhouse.execute_query(
             f"""
             SELECT

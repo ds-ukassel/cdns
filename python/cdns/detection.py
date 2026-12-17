@@ -6,11 +6,9 @@ from itertools import chain
 from re import Pattern
 from typing import Any
 
-from pytricia import PyTricia
-
 from .headers import match_headers
 from .cdn import IPRange, CDN
-from .ips import compile_ips, match_ips
+from .ips import compile_ips, match_ips, IPMapping
 from .domains import compile_domain_mapping
 from .utils import IPVersion, IPLike
 
@@ -25,7 +23,7 @@ class DetectionInput:
 
 
 @cache
-def _default_ip_mappings() -> Mapping[IPVersion, PyTricia]:
+def _default_ip_mappings() -> Mapping[IPVersion, IPMapping]:
     return compile_ips(IPRange.load_ranges())
 
 
@@ -37,7 +35,7 @@ def _default_cname_mapping() -> Mapping[str, Pattern]:
 def match_cdns(
     detection_input: DetectionInput | Mapping[str, Any],
     cdns: Collection[CDN] | None = None,
-    ip_mapping: Mapping[IPVersion, PyTricia] | None = None,
+    ip_mapping: Mapping[IPVersion, IPMapping] | None = None,
     cname_mapping: Mapping[str, Pattern] | None = None,
 ) -> dict[str, list[str]]:
     data = (

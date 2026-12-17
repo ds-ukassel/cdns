@@ -230,7 +230,7 @@ class CDN77Parser(Parser):
         return ipv4, ipv6
 
 
-PARSERS = {
+PARSERS: dict[str, type[Parser]] = {
     "Akamai": SplitLinesParser,
     "Amazon AWS": AmazonAWSParser,
     "Amazon CloudFront": AmazonCFParser,

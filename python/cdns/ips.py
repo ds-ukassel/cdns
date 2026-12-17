@@ -1,6 +1,6 @@
 from typing import Mapping, Iterable
 
-from pytricia import PyTricia
+from pytricia import PyTricia  # ty: ignore[unresolved-import]
 
 from .utils import get_ip_version, IPVersion, IPNetworkLike, IPLike
 
@@ -9,16 +9,16 @@ class IPMapping:
     def __init__(self, ip_version: IPVersion):
         self._tree = PyTricia(32 if ip_version == 4 else 128)
 
-    def __contains__(self, key: str) -> bool:
+    def __contains__(self, key: IPLike | IPNetworkLike) -> bool:
         return key in self._tree
 
-    def __getitem__(self, key: str) -> set[str] | None:
+    def __getitem__(self, key: IPLike | IPNetworkLike) -> set[str] | None:
         return self.get(key)
 
-    def has_key(self, key: str) -> bool:
+    def has_key(self, key: IPLike | IPNetworkLike) -> bool:
         return self._tree.has_key(key)
 
-    def get(self, key: str) -> set[str] | None:
+    def get(self, key: IPLike | IPNetworkLike) -> set[str] | None:
         return self._tree.get(key)
 
     def add(self, prefix: IPNetworkLike, cdn: str) -> None:
@@ -47,7 +47,7 @@ def compile_ips(
         for prefix in prefixes:
             mappings[get_ip_version(prefix)].add(prefix, cdn)
 
-    return mappings
+    return mappings  # ty: ignore[invalid-return-type]
 
 
 def match_ips(
@@ -64,7 +64,7 @@ def match_ips(
     """
     ips = [ips] if isinstance(ips, IPLike) else ips
 
-    return {
+    return {  # ty: ignore[invalid-return-type]
         ip: mappings[get_ip_version(ip)].get(ip)
         for ip in ips
         if ip in mappings[get_ip_version(ip)]

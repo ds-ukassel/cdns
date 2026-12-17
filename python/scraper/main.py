@@ -17,8 +17,8 @@ def main():
 
     with (
         Session() as cdn_session,
-        ClickhouseService(**CDN_DATABASE) as clickhouse_cdn,
-        ClickhouseService(**IPINFO_DATABASE) as clickhouse_ipinfo,
+        ClickhouseService(**CDN_DATABASE) as clickhouse_cdn,  # ty: ignore[invalid-argument-type]
+        ClickhouseService(**IPINFO_DATABASE) as clickhouse_ipinfo,  # ty: ignore[invalid-argument-type]
     ):
         LOGGER.info("Scraping ranges...")
         for cdn in cdns:
