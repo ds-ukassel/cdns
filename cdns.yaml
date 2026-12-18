@@ -741,7 +741,6 @@
   domains:
     - "**.systemcdn.net"
     - "**.edgecastcdn.net"
-    - "**.comcast.net"
     - "**.transactcdn.net"
     - "**.transactcdn.com"
     - "**.adn.**.net"
