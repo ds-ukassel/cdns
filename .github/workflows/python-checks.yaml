@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://www.schemastore.org/github-workflow.json
 
-name: Check and validate
+name: Check and validate Python code
 
 on:
   workflow_dispatch:
@@ -11,11 +11,8 @@ on:
       - 'python/**'
       - 'pyproject.toml'
       - 'uv.lock'
-      - 'package.json'
-      - 'pnpm-lock.yaml'
-      - 'tsconfig.json'
-      - 'eslint.config.*'
-      - '.github/workflows/checks.yaml'
+      - '.python-version'
+      - '.github/workflows/python-checks.yaml'
 
 permissions:
   contents: read
@@ -24,7 +21,7 @@ permissions:
   pull-requests: write
 
 jobs:
-  python:
+  python-checks:
     name: Run Python Validation
     runs-on: ubuntu-latest
     steps:
@@ -38,16 +35,16 @@ jobs:
         run: uv sync --group dev --all-extras
 
       - parallel:
-        - name: Ruff Lint
+        - name: Lint
           run: uv run ruff check .
 
-        - name: Ruff Format
+        - name: Format
           run: uv run ruff format --check .
 
-        - name: ty Type Check
+        - name: Type Check
           run: uv run ty check
 
-        - name: Run tests
+        - name: Tests
           run: uv run pytest --junitxml=reports/py-test-results.xml
 
       - name: Display results
@@ -60,36 +57,4 @@ jobs:
           comment: true
           include_passed: true
           summary: 'Python Test Results'
-          require_tests: true
-
-  javascript:
-    name: Run TS Validation
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Set up pnpm
-        uses: pnpm/setup@v3
-
-      - parallel:
-        - name: TypeScript Check
-          run: pnpm build --noEmit
-
-        - name: ESLint
-          run: pnpm lint
-
-        - name: Run tests
-          run: pnpm test run --reporter=junit --outputFile=reports/ts-test-results.xml
-
-      - name: Display results
-        id: ts-test-report
-        uses: mikepenz/action-junit-report@v6.7.1
-        if: always()
-        with:
-          report_paths: 'reports/ts-test-results.xml'
-          check_name: 'TS Test Results'
-          comment: true
-          include_passed: true
-          summary: 'TS Test Results'
           require_tests: true
