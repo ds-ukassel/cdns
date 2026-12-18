@@ -1233,11 +1233,39 @@
     "website": "https://www.edgecast.io/",
     "type": "commercial",
     "domains": [
-      "**systemcdn.net",
-      "**edgecastcdn.net",
-      "**.adn.*",
-      "*.wac.*",
-      "*.wpc.**"
+      "**.systemcdn.net",
+      "**.edgecastcdn.net",
+      "**.transactcdn.net",
+      "**.transactcdn.com",
+      "**.adn.**.net",
+      "*.wac.**.net",
+      "*.wpc.**.net",
+      "**.alphacdn.net",
+      "**.betacdn.net",
+      "**.chicdn.net",
+      "**.deltacdn.net",
+      "**.gammacdn.net",
+      "**.iotacdn.net",
+      "**.kappacdn.net",
+      "**.lambdacdn.net",
+      "**.mucdn.net",
+      "**.nucdn.net",
+      "**.omegacdn.net",
+      "**.omicroncdn.net",
+      "**.phicdn.net",
+      "**.psicdn.net",
+      "**.rhocdn.net",
+      "**.sigmacdn.net",
+      "**.taucdn.net",
+      "**.thetacdn.net",
+      "**.upsiloncdn.net",
+      "**.xicdn.net",
+      "**.zetacdn.net"
+    ],
+    "headers": [
+      {
+        "Server": "ECS"
+      }
     ],
     "asns": [
       797,
@@ -3169,42 +3197,6 @@
       },
       {
         "X-Vercel-Cache": null
-      }
-    ]
-  },
-  {
-    "name": "Verizon EdgeCast",
-    "type": "commercial",
-    "domains": [
-      "**edgecastcdn**",
-      "**alphacdn**",
-      "**betacdn**",
-      "**chicdn**",
-      "**deltacdn**",
-      "**.gammacdn.com",
-      "**iotacdn**",
-      "**kappacdn**",
-      "**lambdacdn**",
-      "**mucdn**",
-      "**nucdn**",
-      "**omegacdn**",
-      "**omicroncdn**",
-      "**phicdn**",
-      "**psicdn**",
-      "**rhocdn**",
-      "**sigmacdn**",
-      "**systemcdn**",
-      "**taucdn**",
-      "**thetacdn**",
-      "**upsiloncdn**",
-      "*.xicdn.cc",
-      "**zetacdn**",
-      "**transactcdn**",
-      "**.comcast.net"
-    ],
-    "headers": [
-      {
-        "Server": "ECS"
       }
     ]
   },
