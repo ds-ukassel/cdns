@@ -1234,6 +1234,27 @@
     "type": "commercial",
     "history": [
       {
+        "date": "2013",
+        "event": "acquisition",
+        "subject": "EdgeCast Networks CDN business",
+        "from": "EdgeCast Networks, Inc.",
+        "to": "Verizon Communications"
+      },
+      {
+        "date": "2017",
+        "event": "acquisition",
+        "subject": "Yahoo CDN business",
+        "from": "Yahoo!",
+        "to": "Verizon Communications"
+      },
+      {
+        "date": "2021",
+        "event": "acquisition",
+        "subject": "Verizon Media",
+        "from": "Verizon Communications",
+        "to": "Apollo Global Management (90% stake)"
+      },
+      {
         "date": "2021",
         "event": "rebrand",
         "subject": "Verizon Media CDN and edge service",
@@ -1244,8 +1265,8 @@
         "date": "2022",
         "event": "acquisition",
         "subject": "Edgecast CDN business",
-        "from": "Edgecast, Inc. (Yahoo/Apollo)",
-        "to": "Limelight Networks, Inc. (later Edgio)"
+        "from": "Yahoo! and Apollo Global Management",
+        "to": "Limelight Networks, Inc."
       },
       {
         "date": "2025-02",
@@ -1271,10 +1292,39 @@
     ],
     "domains": [
       "**systemcdn.net",
-      "**edgecastcdn.net",
+      "**edgecastcdn**",
       "**.adn.*",
       "*.wac.*",
-      "*.wpc.**"
+      "*.wpc.**",
+      "**alphacdn**",
+      "**betacdn**",
+      "**chicdn**",
+      "**deltacdn**",
+      "**.gammacdn.com",
+      "**iotacdn**",
+      "**kappacdn**",
+      "**lambdacdn**",
+      "**mucdn**",
+      "**nucdn**",
+      "**omegacdn**",
+      "**omicroncdn**",
+      "**phicdn**",
+      "**psicdn**",
+      "**rhocdn**",
+      "**sigmacdn**",
+      "**systemcdn**",
+      "**taucdn**",
+      "**thetacdn**",
+      "**upsiloncdn**",
+      "*.xicdn.cc",
+      "**zetacdn**",
+      "**transactcdn**",
+      "**.comcast.net"
+    ],
+    "headers": [
+      {
+        "Server": "ECS"
+      }
     ],
     "asns": [
       797,
@@ -1345,9 +1395,9 @@
     "history": [
       {
         "date": "2022",
-        "event": "merger",
-        "subject": "Limelight and Edgecast businesses",
-        "from": "Limelight Networks, Inc. and Edgecast, Inc.",
+        "event": "rebrand",
+        "subject": "Limelight Networks company",
+        "from": "Limelight Networks, Inc.",
         "to": "Edgio, Inc."
       },
       {
@@ -1984,6 +2034,20 @@
     "name": "Level3",
     "history": [
       {
+        "date": "2017-11-01",
+        "event": "acquisition",
+        "subject": "Level 3 Communications, Inc.",
+        "from": "Level 3 Communications, Inc.",
+        "to": "CenturyLink, Inc."
+      },
+      {
+        "date": "2020-09",
+        "event": "rebrand",
+        "subject": "CenturyLink corporate brand",
+        "from": "CenturyLink",
+        "to": "Lumen Technologies"
+      },
+      {
         "date": "2023-10-10",
         "event": "customer_contract_sale",
         "subject": "Selected Lumen CDN service contracts",
@@ -2000,15 +2064,6 @@
   },
   {
     "name": "Limelight",
-    "history": [
-      {
-        "date": "2022",
-        "event": "merger",
-        "subject": "Limelight Networks company",
-        "from": "Limelight Networks, Inc.",
-        "to": "Edgio, Inc."
-      }
-    ],
     "domains": [
       "**lldns.net",
       "**llnw**",
@@ -3273,42 +3328,6 @@
       },
       {
         "X-Vercel-Cache": null
-      }
-    ]
-  },
-  {
-    "name": "Verizon EdgeCast",
-    "type": "commercial",
-    "domains": [
-      "**edgecastcdn**",
-      "**alphacdn**",
-      "**betacdn**",
-      "**chicdn**",
-      "**deltacdn**",
-      "**.gammacdn.com",
-      "**iotacdn**",
-      "**kappacdn**",
-      "**lambdacdn**",
-      "**mucdn**",
-      "**nucdn**",
-      "**omegacdn**",
-      "**omicroncdn**",
-      "**phicdn**",
-      "**psicdn**",
-      "**rhocdn**",
-      "**sigmacdn**",
-      "**systemcdn**",
-      "**taucdn**",
-      "**thetacdn**",
-      "**upsiloncdn**",
-      "*.xicdn.cc",
-      "**zetacdn**",
-      "**transactcdn**",
-      "**.comcast.net"
-    ],
-    "headers": [
-      {
-        "Server": "ECS"
       }
     ]
   },

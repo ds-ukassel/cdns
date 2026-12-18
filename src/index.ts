@@ -8,10 +8,10 @@ export interface CDN {
   asns?: number[];
   ranges?: IPRange[];
   certificates?: string[];
-  history?: CDNHistoryEvent[];
+  history?: HistoryEvent[];
 }
 
-export interface CDNHistoryEvent {
+export interface HistoryEvent {
   date: string;
   event: 'acquisition' | 'merger' | 'rebrand' | 'announcement' | 'company_rename' | 'asset_sale' | 'customer_contract_sale' | 'bankruptcy' | 'service_closure';
   subject: string;

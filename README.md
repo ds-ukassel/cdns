@@ -49,8 +49,6 @@ Additionally, the gathered IP ranges are included in [`dist/ranges.json`](dist/r
       event: service_closure
       subject: "Legacy CDN service"
       from: ExampleProvider
-      # details: The former provider retired its CDN service after the asset sale.
-      # source: https://example.com/news/cdn-service-closure
 ```
 
 History events keep only compact structured fields in JSON.
