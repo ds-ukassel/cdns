@@ -12,26 +12,26 @@ IPResult: TypeAlias = tuple[set[str], set[str]]
 
 
 class Parser(ABC):
-
     @staticmethod
     def fetch(url: str, session: Session) -> str:
         return utils.fetch(url, session)
 
     @staticmethod
     @abstractmethod
-    def parse(content: str) -> IPResult:
-        ...
+    def parse(content: str) -> IPResult: ...
 
 
 class MicrosoftParser(Parser):
-
     @staticmethod
     def fetch(url: str, session: Session) -> str:
         # Download the html page
         html = utils.fetch(url, session)
 
         # Search for download link
-        match = re.search(r"https://download\.microsoft\.com/download/.+?/ServiceTags_Public_\d+\.json", html)
+        match = re.search(
+            r"https://download\.microsoft\.com/download/.+?/ServiceTags_Public_\d+\.json",
+            html,
+        )
         if not match:
             raise ValueError("Could not find Microsoft IP ranges download link.")
         download_url = match.group(0)
@@ -72,8 +72,16 @@ class AmazonAWSParser(Parser):
     @staticmethod
     def parse(content: str):
         data = json.loads(content)
-        ipv4 = {prefix["ip_prefix"] for prefix in data.get("prefixes", []) if "ip_prefix" in prefix}
-        ipv6 = {prefix["ipv6_prefix"] for prefix in data.get("prefixes", []) if "ipv6_prefix" in prefix}
+        ipv4 = {
+            prefix["ip_prefix"]
+            for prefix in data.get("prefixes", [])
+            if "ip_prefix" in prefix
+        }
+        ipv6 = {
+            prefix["ipv6_prefix"]
+            for prefix in data.get("prefixes", [])
+            if "ipv6_prefix" in prefix
+        }
         return ipv4, ipv6
 
 
@@ -81,7 +89,10 @@ class AmazonCFParser(Parser):
     @staticmethod
     def parse(content: str):
         data = json.loads(content)
-        return set(data.get("CLOUDFRONT_GLOBAL_IP_LIST", []) + data.get("CLOUDFRONT_REGIONAL_EDGE_IP_LIST", [])), set()
+        return set(
+            data.get("CLOUDFRONT_GLOBAL_IP_LIST", [])
+            + data.get("CLOUDFRONT_REGIONAL_EDGE_IP_LIST", [])
+        ), set()
 
 
 class FastlyParser(Parser):
@@ -111,8 +122,16 @@ class GoogleCloudParser(Parser):
     @staticmethod
     def parse(content: str):
         data = json.loads(content)
-        ipv4 = set(prefix["ipv4Prefix"] for prefix in data.get("prefixes", []) if "ipv4Prefix" in prefix)
-        ipv6 = set(prefix["ipv6Prefix"] for prefix in data.get("prefixes", []) if "ipv6Prefix" in prefix)
+        ipv4 = set(
+            prefix["ipv4Prefix"]
+            for prefix in data.get("prefixes", [])
+            if "ipv4Prefix" in prefix
+        )
+        ipv6 = set(
+            prefix["ipv6Prefix"]
+            for prefix in data.get("prefixes", [])
+            if "ipv6Prefix" in prefix
+        )
         return ipv4, ipv6
 
 
@@ -129,7 +148,9 @@ class SucuriParser(Parser):
             raise ValueError("Could not find '502 Errors' section in Sucuri page.")
         code_block = error.find_next("code")
         if not code_block:
-            raise ValueError("Could not find code block after '502 Errors' section in Sucuri page.")
+            raise ValueError(
+                "Could not find code block after '502 Errors' section in Sucuri page."
+            )
         for line in code_block.get_text().splitlines():
             line = line.strip()
             if not line:
@@ -164,10 +185,13 @@ class OVHParser(Parser):
                     ipv4.add(cell_text)
         return ipv4, ipv6
 
+
 class F5Parser(Parser):
     @staticmethod
     def parse(content: str):
-        data, _ = content.split("### Public IPv4 addresses for F5 secondary DNS zone transfer", maxsplit=1)
+        data, _ = content.split(
+            "### Public IPv4 addresses for F5 secondary DNS zone transfer", maxsplit=1
+        )
         ips = set()
         for line in data.splitlines():
             if line and line[0].isdigit():
@@ -177,6 +201,7 @@ class F5Parser(Parser):
         ipv6 = {ip for ip in ips if ":" in ip}
         return ipv4, ipv6
 
+
 class GCoreParser(Parser):
     @staticmethod
     def parse(content: str):
@@ -185,6 +210,7 @@ class GCoreParser(Parser):
         ipv6 = set(data.get("addresses_v6", []))
         return ipv4, ipv6
 
+
 class MedianovaParser(Parser):
     @staticmethod
     def parse(content: str):
@@ -192,6 +218,7 @@ class MedianovaParser(Parser):
         ipv4 = set(data.get("ipv4_cidrs", []))
         ipv6 = set(data.get("ipv6_cidrs", []))
         return ipv4, ipv6
+
 
 class CDN77Parser(Parser):
     @staticmethod
@@ -203,7 +230,7 @@ class CDN77Parser(Parser):
         return ipv4, ipv6
 
 
-PARSERS = {
+PARSERS: dict[str, type[Parser]] = {
     "Akamai": SplitLinesParser,
     "Amazon AWS": AmazonAWSParser,
     "Amazon CloudFront": AmazonCFParser,

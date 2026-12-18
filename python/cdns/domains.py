@@ -1,7 +1,7 @@
 import re
 from typing import Pattern, Iterable, Mapping
 
-from cdns import CDN
+from .cdn import CDN
 
 
 def compile_domain_mapping(cdns: Iterable[CDN]) -> Mapping[str, Pattern]:
@@ -9,7 +9,7 @@ def compile_domain_mapping(cdns: Iterable[CDN]) -> Mapping[str, Pattern]:
 
 
 def compile_domains(domains: Iterable[str]) -> Pattern:
-    return re.compile('|'.join(domain2pattern(d) for d in domains), re.IGNORECASE)
+    return re.compile("|".join(domain2pattern(d) for d in domains), re.IGNORECASE)
 
 
 def compile_domain(domain: str) -> Pattern:
@@ -19,12 +19,12 @@ def compile_domain(domain: str) -> Pattern:
 def domain2pattern(domain: str) -> str:
     def replace(match: re.Match) -> str:
         token = match.group(0)
-        if token == '**':
-            return '.*'
-        elif token == '*':
-            return '[^.]+'
-        elif token == '.':
-            return r'\.'
+        if token == "**":
+            return ".*"
+        elif token == "*":
+            return "[^.]+"
+        elif token == ".":
+            return r"\."
         return token
 
-    return '^' + re.sub(r'\*\*|\*|\.', replace, domain) + '$'
+    return "^" + re.sub(r"\*\*|\*|\.", replace, domain) + "$"

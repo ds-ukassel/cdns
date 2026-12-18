@@ -1,7 +1,7 @@
 from cdns.cdn import CDN, IPRange
 from cdns.detection import DetectionInput, match_cdns
 from cdns.domains import compile_domain, compile_domains, compile_domain_mapping
-from cdns.headers import matches, match_headers
+from cdns.headers import matches, match_headers, header2pattern
 from cdns.ips import compile_ips, match_ips
 from cdns.utils import get_ip_version, IPVersion, IPNetworkLike, IPLike
 
@@ -15,6 +15,7 @@ __all__ = [
     "compile_domains",
     "matches",
     "match_headers",
+    "header2pattern",
     "get_ip_version",
     "compile_ips",
     "match_ips",
@@ -22,4 +23,3 @@ __all__ = [
     "DetectionInput",
     "match_cdns",
 ]
-
