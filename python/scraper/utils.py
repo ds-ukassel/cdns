@@ -21,7 +21,9 @@ def fetch(url: str, session: Session | None = None) -> str:
 
 
 def get_networks(service: ClickhouseService, asn: int) -> list[str]:
-    result = service.execute_query("SELECT network FROM {table} WHERE asn={asn:UInt32}", parameters={"asn": asn})
+    result = service.execute_query(
+        "SELECT network FROM {table} WHERE asn={asn:UInt32}", parameters={"asn": asn}
+    )
     return [row[0] for row in result.result_rows]
 
 
@@ -32,6 +34,7 @@ def detect_range_type(ip_range: str):
         return 6
     else:
         raise ValueError("Unexpected network type")
+
 
 def read_yaml(file_path: Path, default_value: Any = None) -> Any:
     """

@@ -1,20 +1,20 @@
 import re
-from typing import Dict, List, Optional
+from typing import Mapping, Iterable
 
 
 def match_headers(
-    headers: Dict[str, str],
-    matchers: List[Dict[str, Optional[str]]],
-) -> Dict[str, str]:
+    headers: Mapping[str, str],
+    matchers: Iterable[Mapping[str, str | None]],
+) -> Mapping[str, str]:
     """
     Matches the given response headers against the CDN header matchers.
 
     :param headers: the response headers. Keys must be lowercase.
     :param matchers: the CDN header matchers.
     :return: all matching headers from the response headers.
-        If this dict is empty, no matchers matched the response headers.
+        If this Mapping is empty, no matchers matched the response headers.
     """
-    result: Dict[str, str] = {}
+    result: dict[str, str] = {}
     for matcher in matchers:
         if not matches(headers, matcher):
             continue
@@ -23,7 +23,7 @@ def match_headers(
     return result
 
 
-def matches(headers: Dict[str, str], matcher: Dict[str, Optional[str]]) -> bool:
+def matches(headers: Mapping[str, str], matcher: Mapping[str, str | None]) -> bool:
     """
     Checks if the given response headers match the given CDN header matcher.
 
@@ -41,7 +41,7 @@ def matches(headers: Dict[str, str], matcher: Dict[str, Optional[str]]) -> bool:
     return True
 
 
-def value_matches(header_value: Optional[str], expected_value: str) -> bool:
+def value_matches(header_value: str | None, expected_value: str) -> bool:
     if header_value is None:
         return False
     if "*" in expected_value:
@@ -59,4 +59,9 @@ def header2pattern(header: str) -> str:
             return token
         else:
             return "\\" + token
-    return "^" + re.sub(r'\\\*|\*|\.|\+|\?|\^|\$|\||\\|\(|\)|\[|\]|\{|\}', replace, header) + "$"
+
+    return (
+        "^"
+        + re.sub(r"\\\*|\*|\.|\+|\?|\^|\$|\||\\|\(|\)|\[|\]|\{|\}", replace, header)
+        + "$"
+    )
