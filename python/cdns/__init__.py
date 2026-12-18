@@ -1,4 +1,4 @@
-from cdns.cdn import CDN, IPRange
+from cdns.cdn import CDN, HistoryEvent, IPRange
 from cdns.detection import DetectionInput, match_cdns
 from cdns.domains import compile_domain, compile_domains, compile_domain_mapping
 from cdns.headers import matches, match_headers, header2pattern
@@ -7,6 +7,7 @@ from cdns.utils import get_ip_version, IPVersion, IPNetworkLike, IPLike
 
 __all__ = [
     "CDN",
+    "HistoryEvent",
     "IPRange",
     "IPVersion",
     "IPLike",

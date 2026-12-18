@@ -1232,6 +1232,64 @@
     "name": "EdgeCast",
     "website": "https://www.edgecast.io/",
     "type": "commercial",
+    "history": [
+      {
+        "date": "2013",
+        "event": "acquisition",
+        "subject": "EdgeCast Networks CDN business",
+        "from": "EdgeCast Networks, Inc.",
+        "to": "Verizon Communications"
+      },
+      {
+        "date": "2017",
+        "event": "acquisition",
+        "subject": "Yahoo CDN business",
+        "from": "Yahoo!",
+        "to": "Verizon Communications"
+      },
+      {
+        "date": "2021",
+        "event": "acquisition",
+        "subject": "Verizon Media",
+        "from": "Verizon Communications",
+        "to": "Apollo Global Management (90% stake)"
+      },
+      {
+        "date": "2021",
+        "event": "rebrand",
+        "subject": "Verizon Media CDN and edge service",
+        "from": "Verizon Digital Media Services",
+        "to": "Edgecast"
+      },
+      {
+        "date": "2022",
+        "event": "acquisition",
+        "subject": "Edgecast CDN business",
+        "from": "Yahoo! and Apollo Global Management",
+        "to": "Limelight Networks, Inc."
+      },
+      {
+        "date": "2025-02",
+        "event": "asset_sale",
+        "subject": "Selected Edgecast CDN assets",
+        "from": "Edgio bankruptcy estate",
+        "to": "Parler Cloud Technologies"
+      },
+      {
+        "date": "2025-03",
+        "event": "announcement",
+        "subject": "Planned CDN service branding",
+        "from": "Parler Cloud Technologies",
+        "to": "EdgeCast Cloud Services"
+      },
+      {
+        "date": "2026-03",
+        "event": "company_rename",
+        "subject": "Parent legal entity",
+        "from": "Parler Technologies, Inc.",
+        "to": "Sovren Technologies, Inc."
+      }
+    ],
     "domains": [
       "**.systemcdn.net",
       "**.edgecastcdn.net",
@@ -1332,7 +1390,35 @@
     ]
   },
   {
-    "name": "Edgio"
+    "name": "Edgio",
+    "history": [
+      {
+        "date": "2022",
+        "event": "rebrand",
+        "subject": "Limelight Networks company",
+        "from": "Limelight Networks, Inc.",
+        "to": "Edgio, Inc."
+      },
+      {
+        "date": "2024-09",
+        "event": "bankruptcy",
+        "subject": "Edgio, Inc.",
+        "from": "Edgio, Inc."
+      },
+      {
+        "date": "2024-12",
+        "event": "customer_contract_sale",
+        "subject": "Selected CDN and security customer contracts",
+        "from": "Edgio, Inc.",
+        "to": "Akamai"
+      },
+      {
+        "date": "2025-01",
+        "event": "service_closure",
+        "subject": "Edgio CDN services",
+        "from": "Edgio, Inc."
+      }
+    ]
   },
   {
     "name": "Express CDN",
@@ -1945,6 +2031,29 @@
   },
   {
     "name": "Level3",
+    "history": [
+      {
+        "date": "2017-11-01",
+        "event": "acquisition",
+        "subject": "Level 3 Communications, Inc.",
+        "from": "Level 3 Communications, Inc.",
+        "to": "CenturyLink, Inc."
+      },
+      {
+        "date": "2020-09",
+        "event": "rebrand",
+        "subject": "CenturyLink corporate brand",
+        "from": "CenturyLink",
+        "to": "Lumen Technologies"
+      },
+      {
+        "date": "2023-10-10",
+        "event": "customer_contract_sale",
+        "subject": "Selected Lumen CDN service contracts",
+        "from": "Lumen Technologies",
+        "to": "Akamai"
+      }
+    ],
     "asns": [
       58682
     ],
@@ -2611,6 +2720,27 @@
   {
     "name": "StackPath",
     "type": "commercial",
+    "history": [
+      {
+        "date": "2023-08-24",
+        "event": "customer_contract_sale",
+        "subject": "Selected enterprise CDN customer contracts",
+        "from": "StackPath",
+        "to": "Akamai"
+      },
+      {
+        "date": "2023-11-22",
+        "event": "service_closure",
+        "subject": "StackPath and Highwinds CDN services",
+        "from": "StackPath"
+      },
+      {
+        "date": "2024-06",
+        "event": "service_closure",
+        "subject": "Remaining StackPath products",
+        "from": "StackPath"
+      }
+    ],
     "domains": [
       "**stackpath**",
       "**netdna**",

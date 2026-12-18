@@ -7,7 +7,16 @@ export interface CDN {
   headers?: Record<string, string | null>[];
   asns?: number[];
   ranges?: IPRange[];
-  certificates?: string[]
+  certificates?: string[];
+  history?: HistoryEvent[];
+}
+
+export interface HistoryEvent {
+  date: string;
+  event: 'acquisition' | 'merger' | 'rebrand' | 'announcement' | 'company_rename' | 'asset_sale' | 'customer_contract_sale' | 'bankruptcy' | 'service_closure';
+  subject: string;
+  from?: string;
+  to?: string;
 }
 
 export interface IPRange {

@@ -37,7 +37,35 @@ Additionally, the gathered IP ranges are included in [`dist/ranges.json`](dist/r
   certificates: # Keywords to look for in the certificate other than the CDN name
     - "Awesome"
     - "Awesome Inc."
+  history:
+    - date: "2025-02"
+      event: asset_sale
+      subject: "CDN software and equipment"
+      from: ExampleProvider
+      to: AwesomeCDN
+      # details: Only selected CDN assets were transferred; the seller's other services remained separate.
+      # source: https://example.com/news/cdn-asset-sale
+    - date: "2025-06"
+      event: service_closure
+      subject: "Legacy CDN service"
+      from: ExampleProvider
 ```
+
+History events keep only compact structured fields in JSON.
+Put explanatory details and source URLs in YAML comments so they remain in `cdns.yaml` without being copied to `dist/cdns.json`.
+Dates may use year, month, or day precision.
+`from` and `to` are optional when an event has no corresponding party.
+
+Supported event types:
+- `acquisition`: An organization acquires another organization or its business.
+- `merger`: Two or more organizations or businesses combine.
+- `rebrand`: A product or service adopts a different brand.
+- `announcement`: A reported plan whose completion is not confirmed.
+- `company_rename`: A legal entity changes its name, without necessarily changing ownership.
+- `asset_sale`: Identified assets transfer to a buyer; this does not imply other assets transferred.
+- `customer_contract_sale`: Customer contracts transfer; this does not imply that network assets or technology transferred.
+- `bankruptcy`: A company enters bankruptcy proceedings.
+- `service_closure`: A service or product is discontinued.
 
 ## Domain Wildcard Syntax
 When implementing the wildcard syntax for domains, the following rules apply:
@@ -103,7 +131,7 @@ The name of the CDN should always be searched as well and doesn't have to be inc
 
 ```bash
 pip install cdns
-# or 
+# or
 uv add cdns
 ```
 
