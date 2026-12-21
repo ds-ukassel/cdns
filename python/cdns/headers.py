@@ -36,12 +36,12 @@ def matches(headers: Mapping[str, str], matcher: Mapping[str, str | None]) -> bo
         if expected_value is None:  # any value is acceptable
             if header_value is None:
                 return False
-        elif not value_matches(header_value, expected_value):
+        elif not _value_matches(header_value, expected_value):
             return False
     return True
 
 
-def value_matches(header_value: str | None, expected_value: str) -> bool:
+def _value_matches(header_value: str | None, expected_value: str) -> bool:
     if header_value is None:
         return False
     if "*" in expected_value:
