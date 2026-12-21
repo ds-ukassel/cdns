@@ -1,38 +1,50 @@
 import datetime
 from typing import Any
 
-from scraper.logger import LOGGER
 from scraper.clickhouse_service import ClickhouseService
-from scraper.utils import get_networks, detect_range_type
+from scraper.logger import LOGGER
+from scraper.utils import RangeRow
+
+RANGE_SOURCE_IPINFO = "ipinfo"
+
+
+def get_networks(service: ClickhouseService, asn: int) -> list[str]:
+    result = service.execute_query(
+        "SELECT network FROM {table} WHERE asn={asn:UInt32}", parameters={"asn": asn}
+    )
+    return [row[0] for row in result.result_rows]
+
+
+def detect_range_type(ip_range: str) -> int:
+    if "." in ip_range:
+        return 4
+    if ":" in ip_range:
+        return 6
+    raise ValueError(f"Unexpected network type: {ip_range}")
 
 
 def get_ranges(
-    clickhouse: ClickhouseService,
-    timestamp: datetime.datetime,
-    cdn: dict[str, Any],
-) -> list[tuple[str, datetime.datetime, str, int, str]]:
-    cdn_name: str = cdn["name"]
+    clickhouse: ClickhouseService, timestamp: datetime.datetime, cdn: dict[str, Any]
+) -> list[RangeRow]:
+    name: str = cdn["name"]
     asns: list[int] = cdn.get("asns", [])
     if not asns:
-        LOGGER.info(f"No asns found for CDN '{cdn_name}'. Skipping...")
+        LOGGER.info(f"No ASNs found for CDN '{name}'. Skipping...")
         return []
 
-    rows = []
+    LOGGER.info(f"Fetching ranges for CDN '{name}' from IPInfo database...")
 
-    LOGGER.info("Start fetching ranges from IPInfo database...")
-
-    for asn in cdn["asns"]:
-        ip_ranges = get_networks(clickhouse, asn)
-        for ip_range in ip_ranges:
+    rows: list[RangeRow] = []
+    for asn in asns:
+        for ip_range in get_networks(clickhouse, asn):
             try:
                 range_type = detect_range_type(ip_range)
-            except Exception:
+            except ValueError:
                 LOGGER.exception(
-                    f"Error detecting network type for CDN '{cdn_name}' and ASN '{asn}'."
+                    f"Error detecting network type for CDN '{name}' and ASN '{asn}'."
                 )
                 continue
-            rows.append((cdn_name, timestamp, ip_range, range_type, "ipinfo"))
+            rows.append((name, timestamp, ip_range, range_type, RANGE_SOURCE_IPINFO))
 
-    LOGGER.info(f"Fetched {len(rows)} ranges for {len(cdn['asns'])} ASNs.")
-
+    LOGGER.info(f"Fetched {len(rows)} ranges for {len(asns)} ASNs.")
     return rows

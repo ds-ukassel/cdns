@@ -9,5 +9,5 @@ cdn_ranges:
     existingSecret: cdn_ranges
   successfulJobsHistoryLimit: 6
   failedJobsHistoryLimit: 6
-  schedule: "0 10 * * 1" # every Monday at 10:00 AM
+  schedule: "0 10 * * *" # every day at 10:00 AM
   activeDeadlineSeconds: 3600
