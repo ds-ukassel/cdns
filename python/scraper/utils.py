@@ -1,3 +1,4 @@
+import datetime
 from pathlib import Path
 from typing import Any
 
@@ -5,35 +6,15 @@ import requests
 import yaml
 from requests import Session
 
-from scraper.clickhouse_service import ClickhouseService
-
 from scraper.logger import LOGGER
+
+RangeRow = tuple[str, datetime.datetime, str, int, str]
 
 
 def fetch(url: str, session: Session | None = None) -> str:
-    if session is None:
-        response = requests.get(url)
-    else:
-        response = session.get(url)
-
+    response = (session or requests).get(url, timeout=60)
     response.raise_for_status()
     return response.text
-
-
-def get_networks(service: ClickhouseService, asn: int) -> list[str]:
-    result = service.execute_query(
-        "SELECT network FROM {table} WHERE asn={asn:UInt32}", parameters={"asn": asn}
-    )
-    return [row[0] for row in result.result_rows]
-
-
-def detect_range_type(ip_range: str):
-    if "." in ip_range:
-        return 4
-    elif ":" in ip_range:
-        return 6
-    else:
-        raise ValueError("Unexpected network type")
 
 
 def read_yaml(file_path: Path, default_value: Any = None) -> Any:
