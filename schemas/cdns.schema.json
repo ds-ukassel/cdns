@@ -41,7 +41,7 @@
         "items": {
           "type": "string",
           "minLength": 1
-        }
+        },
         "minItems": 1
       },
       "ranges": {
@@ -78,6 +78,14 @@
               "null"
             ]
           }
+        }
+      },
+      "history": {
+        "description": "Historical events; explanatory details and sources should remain YAML comments",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "$ref": "#/$defs/history_event"
         }
       }
     },
@@ -125,6 +133,47 @@
           }
         }
       ],
+      "additionalProperties": false
+    },
+    "history_event": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "description": "Event date with year, month, or day precision",
+          "type": "string",
+          "pattern": "^\\d{4}(-(?:0[1-9]|1[0-2])(-(?:0[1-9]|[12][0-9]|3[01]))?)?$"
+        },
+        "event": {
+          "type": "string",
+          "enum": [
+            "acquisition",
+            "merger",
+            "rebrand",
+            "announcement",
+            "company_rename",
+            "asset_sale",
+            "customer_contract_sale",
+            "bankruptcy",
+            "service_closure"
+          ]
+        },
+        "subject": {
+          "description": "The company, service, brand, or asset involved",
+          "type": "string",
+          "minLength": 1
+        },
+        "from": {
+          "description": "Previous owner, name, or operator when applicable",
+          "type": "string",
+          "minLength": 1
+        },
+        "to": {
+          "description": "New owner, name, or operator when applicable",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": ["date", "event", "subject"],
       "additionalProperties": false
     }
   }

@@ -3,7 +3,29 @@ from dataclasses import dataclass
 from functools import cache
 from importlib.resources import files
 from types import MappingProxyType
-from typing import Literal, Mapping, Any
+from typing import Any, Literal, Mapping, NotRequired, TypedDict
+
+
+HistoryEvent = TypedDict(
+    "HistoryEvent",
+    {
+        "date": str,
+        "event": Literal[
+            "acquisition",
+            "merger",
+            "rebrand",
+            "announcement",
+            "company_rename",
+            "asset_sale",
+            "customer_contract_sale",
+            "bankruptcy",
+            "service_closure",
+        ],
+        "subject": str,
+        "from": NotRequired[str],
+        "to": NotRequired[str],
+    },
+)
 
 ImmutableDict = MappingProxyType
 
@@ -45,6 +67,7 @@ class CDN:
     ranges: tuple[IPRange, ...] | None = None
     asns: tuple[int, ...] | None = None
     certificates: tuple[str, ...] | None = None
+    history: tuple[HistoryEvent, ...] | None = None
 
     @staticmethod
     def from_dict(data: Mapping[str, Any]):
@@ -63,6 +86,7 @@ class CDN:
             certificates=tuple(data["certificates"])
             if "certificates" in data
             else None,
+            history=tuple(data["history"]) if "history" in data else None,
         )
 
     @staticmethod
