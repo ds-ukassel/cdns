@@ -239,6 +239,7 @@ PARSERS: dict[str, type[Parser]] = {
     "CacheFly": SplitLinesParser,
     "CDN77": CDN77Parser,
     "Cloudflare": SplitLinesParser,
+    "Derak Cloud": SplitLinesParser,
     "F5": F5Parser,
     "Fastly": FastlyParser,
     "G-Core Labs": GCoreParser,

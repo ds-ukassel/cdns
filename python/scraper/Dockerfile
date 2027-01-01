@@ -15,4 +15,4 @@ COPY . /app
 RUN --mount=type=cache,id=uv,target=/root/.cache/uv \
     uv sync --compile-bytecode --extra scraper
 
-CMD ["uv", "run", "scraper"]
+CMD ["uv", "run", "fetch_ranges"]

@@ -36,8 +36,8 @@ scraper = [
 ]
 
 [project.scripts]
-scraper = "scraper.main:main"
-latest_ranges = "scraper.latest_ranges:main"
+fetch_ranges = "scraper.fetcher:main"
+publish_ranges = "scraper.publisher:main"
 
 [build-system]
 requires = ["hatchling"]
